@@ -5,13 +5,17 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Settings;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
-class settingsController extends Controller
+class SettingsController extends Controller
 {
+    /**
+     * Display a listing of the resource.
+     */
     public function index()
     {
-        $settings = settings::all();
-        return view("Admin.settings.index" , compact("settings"));
+        $setting = Settings::all();
+        return view('Admin.settings.index', compact('setting'));
     }
 
     /**
@@ -19,7 +23,7 @@ class settingsController extends Controller
      */
     public function create()
     {
-        return view("Admin.settings.create");
+        return view('Admin.settings.create');
     }
 
     /**
@@ -27,26 +31,22 @@ class settingsController extends Controller
      */
     public function store(Request $request)
     {
-//        dd($request->all());
-        $validated =    $request->validate([
-            'full_name' => ['required' , 'min:3'],
-            'description' => ['required' , 'min:3'],
-
-
+        if (Settings::exists()) {
+            return redirect()->route('settings.index')
+                ->with('status', 'تنظیمات از قبل وجود دارد.');
+        }
+        $validated = $request->validate([
+            'title' => ['required', 'string', 'min:3', 'max:100'],
+            'description' => ['required', 'string', 'min:3'],
+            'logo'        => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
+            'phone'       => ['nullable', 'regex:/^[0-9]+$/', 'max:15'],
+            'instagram' => ['nullable', 'string', 'max:100'],
         ]);
-//        $path = null;
-//        if ($request->hasFile('image')) {
-//            $path = $request->file('image')->store('image_c', 'public');
-//        }
-////        $path=$request->file('image')->store('image_c' , 'public');
-
-
-        settings::create([
-            'full_name' => $validated['full_name'] ,
-            'description' => $validated['description'] ,
-
-        ]);
-        return redirect('/Admin/settings')->with('status', 'با موفقیت ثبت شد.');
+        if ($request->hasFile('logo')) {
+            $validated['logo'] = $request->file('logo')->store('setting/logo', 'public');
+        }
+        Settings::create($validated);
+        return redirect()->route('settings.index')->with('status', 'تنظیمات با موفقیت ایجاد شد.');
     }
 
     /**
@@ -62,34 +62,33 @@ class settingsController extends Controller
      */
     public function edit(string $id)
     {
-        $settings = settings::find($id);
-        return view("Admin.settings.edit" , compact("settings"));
+        $setting = Settings::findOrFail($id);
+
+        return view('Admin.settings.update', compact('setting'));
     }
 
     /**
      * Update the specified resource in storage.
      */
+
     public function update(Request $request, string $id)
     {
-//        dd($request->all());
-        $settings = settings::findOrFail($id);
+        $setting = Settings::findOrFail($id);
         $validated = $request->validate([
-            'full_name' => ['required' , 'min:3'],
-            'description' => ['required' , 'min:3'],
-
+            'title' => ['required', 'string', 'min:3', 'max:100'],
+            'description' => ['required', 'string', 'min:3'],
+            'logo'        => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
+            'phone'       => ['nullable', 'regex:/^[0-9]+$/', 'max:15'],
+            'instagram' => ['nullable', 'string', 'max:100'],
         ]);
-//        $dataToUpdate = [
-//            'full_name' => $validated['full_name'] ,
-//            'description' => $validated['description'] ,
-//            'role' => $validated['role'] ,
-//        ];
-//        if ($request->hasFile('image')) {
-//            $path = $request->file('image')->store('image_c', 'public');
-//
-//        }
-        $settings->update($validated);
-        return redirect('/Admin/settings')->with('status', 'با موفقیت ویرایش شد.');
-
+        if ($request->hasFile('logo')) {
+            if ($setting->logo && Storage::disk('public')->exists($setting->logo)) {
+                Storage::disk('public')->delete($setting->logo);
+            }
+            $validated['logo'] = $request->file('logo')->store('setting/logo', 'public');
+        }
+        $setting->update($validated);
+        return redirect()->route('settings.index')->with('status', 'تنظیمات با موفقیت به‌روزرسانی شد.');
     }
 
     /**
@@ -97,9 +96,11 @@ class settingsController extends Controller
      */
     public function destroy(string $id)
     {
-        $settings = settings::findOrFail($id);
-        $settings->delete($id);
-        return redirect('/Admin/settings')->with('status', 'با موفقیت حذف شد.');
+        $setting = Settings::findOrFail($id);
+        if ($setting->logo && Storage::disk('public')->exists($setting->logo)) {
+            Storage::disk('public')->delete($setting->logo);
+        }
+        $setting->delete();
+        return redirect()->route('settings.index')->with('status', 'با موفقیت حذف شد.');
     }
-
 }

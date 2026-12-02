@@ -3,20 +3,19 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Casts;
+use App\Models\Cast;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
-class castController extends Controller
+class CastController extends Controller
 {
-
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        $Casts = Casts::all();
-        return view("Admin.casts.index" , compact("Casts"));
+        $casts = Cast::all();
+        return view('Admin.casts.index', compact('casts'));
     }
 
     /**
@@ -24,7 +23,7 @@ class castController extends Controller
      */
     public function create()
     {
-        return view("Admin.casts.create");
+        //
     }
 
     /**
@@ -32,28 +31,17 @@ class castController extends Controller
      */
     public function store(Request $request)
     {
-//        dd($request->all());
-        $validated =    $request->validate([
-            'full_name' => ['required' , 'min:3'],
-            'description' => ['required' , 'min:3'],
-            'image'=>['required' , 'image' , 'mimes:jpeg,png,jpg,gif,svg'],
-            'role' => ['required'  , 'in:actor,director'],
-
+        $validated = $request->validate([
+            'full_name'   => ['required', 'string', 'min:2', 'max:255'],
+            'description' => ['required', 'string'],
+            'role'        => ['required', 'in:actor,director'],
+            'image'       => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,svg,webp', 'max:2048'],
         ]);
-        $path = null;
         if ($request->hasFile('image')) {
-            $path = $request->file('image')->store('image_c', 'public');
+            $validated['image'] = $request->file('image')->store('cast', 'public');
         }
-//        $path=$request->file('image')->store('image_c' , 'public');
-
-
-        Casts::create([
-            'full_name' => $validated['full_name'] ,
-            'image' => $path ,
-            'description' => $validated['description'] ,
-            'role' => $validated['role'] ,
-        ]);
-        return redirect('/Admin/casts')->with('status', 'با موفقیت ثبت شد.');
+        Cast::create($validated);
+        return redirect()->route('casts.index')->with('status', 'با موفقیت ایجاد شد.');
     }
 
     /**
@@ -69,8 +57,7 @@ class castController extends Controller
      */
     public function edit(string $id)
     {
-        $Casts = Casts::find($id);
-        return view("Admin.casts.edit" , compact("Casts"));
+        //
     }
 
     /**
@@ -78,26 +65,21 @@ class castController extends Controller
      */
     public function update(Request $request, string $id)
     {
-//        dd($request->all());
-        $Casts = Casts::findOrFail($id);
+        $cast = Cast::findOrFail($id);
         $validated = $request->validate([
-            'full_name' => ['required' , 'min:3'],
-            'description' => ['required' , 'min:3'],
-            'image'=>['nullable' , 'image' , 'mimes:jpeg,png,jpg,gif,svg'],
-            'role' => ['required'  , 'in:actor,director'],
+            'full_name'   => ['required', 'string', 'min:2', 'max:255'],
+            'description' => ['required', 'string'],
+            'role'        => ['required', 'in:actor,director'],
+            'image'       => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,svg,webp', 'max:2048'],
         ]);
-        $dataToUpdate = [
-            'full_name' => $validated['full_name'] ,
-            'description' => $validated['description'] ,
-            'role' => $validated['role'] ,
-        ];
         if ($request->hasFile('image')) {
-            $path = $request->file('image')->store('image_c', 'public');
-
+            if ($cast->image && Storage::disk('public')->exists($cast->image)) {
+                Storage::disk('public')->delete($cast->image);
+            }
+            $validated['image'] = $request->file('image')->store('cast', 'public');
         }
-        $Casts->update($validated);
-        return redirect('/Admin/casts')->with('status', 'با موفقیت ویرایش شد.');
-
+        $cast->update($validated);
+        return redirect()->route('casts.index')->with('status', 'با موفقیت به‌روزرسانی شد.');
     }
 
     /**
@@ -105,9 +87,11 @@ class castController extends Controller
      */
     public function destroy(string $id)
     {
-        $Casts = Casts::findOrFail($id);
-        $Casts->delete($id);
-        return redirect('/Admin/casts')->with('status', 'با موفقیت حذف شد.');
+        $cast = Cast::findOrFail($id);
+        if ($cast->image && Storage::disk('public')->exists($cast->image)) {
+            Storage::disk('public')->delete($cast->image);
+        }
+        $cast->delete();
+        return redirect()->route('casts.index')->with('status', 'با موفقیت حذف شد.');
     }
-
 }

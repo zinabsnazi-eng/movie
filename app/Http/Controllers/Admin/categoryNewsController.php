@@ -6,16 +6,15 @@ use App\Http\Controllers\Controller;
 use App\Models\CategoryNews;
 use Illuminate\Http\Request;
 
-class categoryNewsController extends Controller
+class CategoryNewsController extends Controller
 {
-
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        $CategoryNews = CategoryNews::all();
-        return view("Admin.CategoryNews.index" , compact("CategoryNews"));
+        $categories = CategoryNews::latest()->get();
+        return view('Admin.category_news.index', compact('categories'));
     }
 
     /**
@@ -23,7 +22,7 @@ class categoryNewsController extends Controller
      */
     public function create()
     {
-        return view("Admin.CategoryNews.create");
+        //
     }
 
     /**
@@ -32,17 +31,12 @@ class categoryNewsController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'title' => ['required' , 'min:3'],
-            'status' => ['required'  , 'min:0' , 'max:1'],
-            'description' => ['required' , 'min:3'],
-
+            'title'       => ['required', 'string', 'min:2', 'max:255'],
+            'description' => ['nullable', 'string'],
+            'status'      => ['required', 'boolean'],
         ]);
-        CategoryNews::create([
-            'title' => $validated['title'] ,
-            'status' => $validated['status'] ,
-            'description' => $validated['description'] ,
-        ]);
-        return redirect('Admin/CategoryNews/')->with('status', 'با موفقیت ثبت شد.');
+        CategoryNews::create($validated);
+        return redirect()->route('category_news.index')->with('status', 'دسته بندی با موفقیت ایجاد شد.');
     }
 
     /**
@@ -58,8 +52,7 @@ class categoryNewsController extends Controller
      */
     public function edit(string $id)
     {
-        $CategoryNews = CategoryNews::find($id);
-        return view("Admin.CategoryNews.edit" , compact("CategoryNews"));
+        //
     }
 
     /**
@@ -67,17 +60,14 @@ class categoryNewsController extends Controller
      */
     public function update(Request $request, string $id)
     {
-//        dd($request->all());
-
-        $CategoryNews = CategoryNews::findOrFail($id);
+        $category = CategoryNews::findOrFail($id);
         $validated = $request->validate([
-            'title' => ['required' , 'min:3'],
-            'status' => ['required'  , 'min:0' , 'max:1'],
-            'description' => ['required' , 'min:3'],
+            'title'       => ['required', 'string', 'min:2', 'max:255'],
+            'description' => ['nullable', 'string'],
+            'status'      => ['required', 'boolean'],
         ]);
-        $CategoryNews->update($validated);
-
-        return redirect('Admin/CategoryNews/')->with('status', 'با موفقیت ویرایش شد.');
+        $category->update($validated);
+        return redirect()->route('category_news.index')->with('status', 'دسته بندی با موفقیت به‌روزرسانی شد.');
     }
 
     /**
@@ -85,8 +75,7 @@ class categoryNewsController extends Controller
      */
     public function destroy(string $id)
     {
-        $CategoryNews = CategoryNews::findOrFail($id);
-        $CategoryNews->destroy($id);
-        return redirect('Admin/CategoryNews/')->with('status', 'با موفقیت حذف شد.');
+        CategoryNews::findOrFail($id)->delete();
+        return redirect()->route('category_news.index')->with('status', 'دسته بندی با موفقیت حذف شد.');
     }
 }

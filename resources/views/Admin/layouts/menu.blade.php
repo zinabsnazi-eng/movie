@@ -40,99 +40,60 @@
     <div class="menu-inner-shadow"></div>
 
     <ul class="menu-inner py-1">
-        <!-- Dashboards -->
-        <li class="menu-item active open">
-            <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i class="menu-icon tf-icons ti ti-smart-home"></i>
-                <div data-i18n="Dashboards">Dashboards</div>
-                <div class="badge bg-primary rounded-pill ms-auto">5</div>
-            </a>
-            <ul class="menu-sub">
-                <li class="menu-item">
-                    <a href="index.html" class="menu-link">
-                        <div data-i18n="Analytics">Analytics</div>
-                    </a>
-                </li>
-                <li class="menu-item active">
-                    <a href="dashboards-crm.html" class="menu-link">
-                        <div data-i18n="CRM">CRM</div>
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="app-ecommerce-dashboard.html" class="menu-link">
-                        <div data-i18n="eCommerce">eCommerce</div>
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="app-logistics-dashboard.html" class="menu-link">
-                        <div data-i18n="Logistics">Logistics</div>
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="app-academy-dashboard.html" class="menu-link">
-                        <div data-i18n="Academy">Academy</div>
-                    </a>
-                </li>
-            </ul>
-        </li>
 
-        <!-- Layouts -->
+
+<!-- Dashboards -->
+<li class="menu-item active open">
+    <a href="javascript:void(0);" class="menu-link menu-toggle">
+        <i class="menu-icon tf-icons ti ti-smart-home"></i>
+        <div data-i18n="Dashboards">داشبوردها</div>
+        <div class="badge bg-primary rounded-pill ms-auto">5</div>
+    </a>
+    <ul class="menu-sub">
         <li class="menu-item">
-            <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i class="menu-icon tf-icons ti ti-layout-sidebar"></i>
-                <div data-i18n="Layouts">Layouts</div>
+            <a href="{{route('movies.index')}}" class="menu-link">
+                <div data-i18n="Analytics">فیلم و سریال</div>
             </a>
-
-            <ul class="menu-sub">
-                <li class="menu-item">
-                    <a href="layouts-collapsed-menu.html" class="menu-link">
-                        <div data-i18n="Collapsed menu">Collapsed menu</div>
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="layouts-content-navbar.html" class="menu-link">
-                        <div data-i18n="Content navbar">Content navbar</div>
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="layouts-content-navbar-with-sidebar.html" class="menu-link">
-                        <div data-i18n="Content nav + Sidebar">Content nav + Sidebar</div>
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="../horizontal-menu-template" class="menu-link" target="_blank">
-                        <div data-i18n="Horizontal">Horizontal</div>
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="layouts-without-menu.html" class="menu-link">
-                        <div data-i18n="Without menu">Without menu</div>
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="layouts-without-navbar.html" class="menu-link">
-                        <div data-i18n="Without navbar">Without navbar</div>
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="layouts-fluid.html" class="menu-link">
-                        <div data-i18n="Fluid">Fluid</div>
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="layouts-container.html" class="menu-link">
-                        <div data-i18n="Container">Container</div>
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="layouts-blank.html" class="menu-link">
-                        <div data-i18n="Blank">Blank</div>
-                    </a>
-                </li>
-            </ul>
         </li>
+        <li class="menu-item active">
+            <a href="{{route('casts.index')}}" class="menu-link">
+                <div data-i18n="CASTS">بازیگران و کارگردان</div>
+            </a>
+        </li>
+        <li class="menu-item">
+            <a href="{{route('category_news.index')}}" class="menu-link">
+                <div data-i18n="CATEGORYNEWS">دسته‌بندی اخبار</div>
+            </a>
+        </li>
+        <li class="menu-item">
+            <a href="{{route('categories.index')}}" class="menu-link">
+                <div data-i18n="Logistics">دسته بندی ها</div>
+            </a>
+        </li>
+        <li class="menu-item">
+            <a href="{{route('collection.index')}}" class="menu-link">
+                <div data-i18n="Academy">کالکشن ها</div>
+            </a>
+        </li>
+                <li class="menu-item">
+            <a href="{{route('gallery.index')}}" class="menu-link">
+                <div data-i18n="Academy">گالری</div>
+            </a>
+        </li>
+    </ul>
+</li>
 
-        <!-- Front Pages -->
+<!-- Layouts -->
+<!-- <li class="menu-item">
+    <a href="javascript:void(0);" class="menu-link menu-toggle">
+        <i class="menu-icon tf-icons ti ti-layout-sidebar"></i>
+        <div data-i18n="Layouts">چیدمان‌ها</div>
+    </a>
+</li>
+
+          -->
+
+        <!-- Front Pages
         <li class="menu-item">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i class="menu-icon tf-icons ti ti-files"></i>
@@ -167,7 +128,7 @@
             </ul>
         </li>
 
-        <!-- Apps & Pages -->
+پ
         <li class="menu-header small text-uppercase">
             <span class="menu-header-text">برنامه ها و صفحات</span>
         </li>
@@ -195,7 +156,7 @@
                 <div data-i18n="Kanban">Kanban</div>
             </a>
         </li>
-        <!-- e-commerce-app menu start -->
+
         <li class="menu-item">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i class="menu-icon tf-icons ti ti-shopping-cart"></i>
@@ -334,8 +295,7 @@
                 </li>
             </ul>
         </li>
-        <!-- e-commerce-app menu end -->
-        <!-- Academy menu start -->
+
         <li class="menu-item">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i class="menu-icon tf-icons ti ti-book"></i>
@@ -359,7 +319,7 @@
                 </li>
             </ul>
         </li>
-        <!-- Academy menu end -->
+
         <li class="menu-item">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i class="menu-icon tf-icons ti ti-truck"></i>
@@ -720,11 +680,10 @@
             </a>
         </li>
 
-        <!-- Components -->
         <li class="menu-header small text-uppercase">
             <span class="menu-header-text">اجزا</span>
         </li>
-        <!-- Cards -->
+
         <li class="menu-item">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i class="menu-icon tf-icons ti ti-id"></i>
@@ -759,7 +718,7 @@
                 </li>
             </ul>
         </li>
-        <!-- User interface -->
+
         <li class="menu-item">
             <a href="javascript:void(0)" class="menu-link menu-toggle">
                 <i class="menu-icon tf-icons ti ti-color-swatch"></i>
@@ -864,7 +823,6 @@
             </ul>
         </li>
 
-        <!-- Extended components -->
         <li class="menu-item">
             <a href="javascript:void(0)" class="menu-link menu-toggle">
                 <i class="menu-icon tf-icons ti ti-components"></i>
@@ -944,9 +902,9 @@
                     </a>
                 </li>
             </ul>
-        </li>
+        </li> -->
 
-        <!-- Icons -->
+        <!-- Icons
         <li class="menu-item">
             <a href="javascript:void(0)" class="menu-link menu-toggle">
                 <i class="menu-icon tf-icons ti ti-brand-tabler"></i>
@@ -966,11 +924,10 @@
             </ul>
         </li>
 
-        <!-- Forms & Tables -->
         <li class="menu-header small text-uppercase">
             <span class="menu-header-text">فرم ها و جداول</span>
-        </li>
-        <!-- Forms -->
+        </li> -->
+        <!-- Forms
         <li class="menu-item">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i class="menu-icon tf-icons ti ti-toggle-left"></i>
@@ -1076,7 +1033,7 @@
                 <div data-i18n="Form Validation">Form Validation</div>
             </a>
         </li>
-        <!-- Tables -->
+
         <li class="menu-item">
             <a href="tables-basic.html" class="menu-link">
                 <i class="menu-icon tf-icons ti ti-table"></i>
@@ -1107,7 +1064,7 @@
             </ul>
         </li>
 
-        <!-- Charts & Maps -->
+
         <li class="menu-header small text-uppercase">
             <span class="menu-header-text">نقشه و نمودار</span>
         </li>
@@ -1136,7 +1093,7 @@
             </a>
         </li>
 
-        <!-- Misc -->
+
         <li class="menu-header small text-uppercase">
             <span class="menu-header-text">متفرقه</span>
         </li>
@@ -1154,7 +1111,7 @@
                 <i class="menu-icon tf-icons ti ti-file-description"></i>
                 <div data-i18n="Documentation">Documentation</div>
             </a>
-        </li>
+        </li> -->
     </ul>
 </aside>
 <!-- / Menu -->

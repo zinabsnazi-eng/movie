@@ -6,6 +6,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class Settings extends Model
 {
-    protected $fillable = ['title' ,'description','logo' ,'phone' ,'instagram', ];
-
+    protected $fillable = ['title','description','logo','phone','instagram'];
 }
